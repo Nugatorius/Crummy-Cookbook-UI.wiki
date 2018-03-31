@@ -1,5 +1,5 @@
 
-**# Crummy Cookbook App**
+# Crummy Cookbook App
 
 ***
 
@@ -7,10 +7,10 @@
 
 ### Versions Used
 
-React-Native-cli: 2.0.1
-React-Native: 0.50.3
-React-Redux: 5.0.7
-Redux: 3.7.2
+* React-Native-cli: 2.0.1
+* React-Native: 0.50.3
+* React-Redux: 5.0.7
+* Redux: 3.7.2
 
 ### Initial setup
 
