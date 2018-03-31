@@ -1,7 +1,9 @@
 
 # Crummy Cookbook App - React Native Setup
 
+
 ### Versions Used
+
 
 * React-Native-cli: 2.0.1
 * React-Native: 0.50.3
@@ -10,11 +12,13 @@
 
 ### Initial setup
 
+
 In your local, run `npm install -g react-native-cli`. Then to generate the app, run `react-native-init <app-name>`. This generates the initial folder structure for your react native app. You can also use `create-react-native-app` if it's preferred by you.
 
 In the `package.json`, you can find the version for react and react-native used. Suppose your machine is incompatible with the generated react native version, change the version of react-native to a compatible one. For this project, we had to change the react native version from 0.54.3 to 0.50.3.
 
 ### App Structure
+
 
 ```
 ├── README.md
@@ -41,9 +45,8 @@ In the `package.json`, you can find the version for react and react-native used.
         └── index.js
 ``` 
 
-
-
 ## Linting Setup
+
 
 We are using ESLint for managing lint rules. Install locally for a project by running `npm install -D eslint`. Then run `./node_modules/eslint/bin/eslint.js --init` to initialize lint config. Choose json format for this file and paste the following in `.eslintrc.json`
 
