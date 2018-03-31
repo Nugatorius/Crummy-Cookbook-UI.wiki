@@ -125,12 +125,13 @@ We want to check for linting errors before every commit and check for failing te
 ## Redux Configuration
 
 To install, run `npm install react-redux redux`. To understand how redux works, refer the following:
-https://medium.com/@dan_abramov/you-might-not-need-redux-be46360cf367
-https://medium.com/@itsdavidthai/redux-an-explanation-for-beginners-957f268e7382
+
+* https://medium.com/@dan_abramov/you-might-not-need-redux-be46360cf367
+* https://medium.com/@itsdavidthai/redux-an-explanation-for-beginners-957f268e7382
 
 Now we should always remember that redux and react are 2 different libraries and not a single entity. We need to tell them how to connect. This job is simplified by `react-redux` library. Refer the following article to get a better understanding:
 
-https://www.sohamkamani.com/blog/2017/03/31/react-redux-connect-explained/
+* https://www.sohamkamani.com/blog/2017/03/31/react-redux-connect-explained/
 
 Now that we know how everything works individually, lets wire up redux with react. To do this, we need to wrap our main component around a provider which basically contains the redux store. Following is the minimalistic representation of the above:
 
@@ -156,3 +157,45 @@ export default class App extends Component {
 ```
 
 ## React Navigation
+
+### With React
+
+* Run `npm install react-navigation`
+* Create router file inside `routes/index.js` as:
+
+```
+import React, { Component } from 'react';
+import PropTypes from 'prop-types';
+
+import Home from '../Components/Home';
+import Counter from '../Components/CounterRedux';
+
+const Router = StackNavigator({
+  home: {
+    screen: Home,
+    navigationOptions: {
+      header: null
+    }
+  },
+  counter: {
+    screen: Counter,
+    navigationOptions: {
+      title: 'counter'
+    }
+  },{
+    initialRouteName: 'home',
+  }
+});
+
+export default router;
+```
+
+* Access props through `this.props.navigation` in a normal component file.
+
+
+### With Redux
+
+* Run `npm install react-navigation-redux-helpers`
+* Create Reducer file to maintain routes as states
+* Add React Navigation Redux Middleware to store
+* Add event listener to root
