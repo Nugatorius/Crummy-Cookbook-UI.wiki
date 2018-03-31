@@ -104,7 +104,9 @@ We are using ESLint for managing lint rules. Install locally for a project by ru
         "expect": false,
         "describe": false
     }
-}```
+}
+```
+
 
 ## Pre-push and Pre-commit setup
 
@@ -120,6 +122,8 @@ We want to check for linting errors before every commit and check for failing te
     "prepush": "npm run test"
 }
 ```
+
+
 ## Redux Configuration
 
 ## React Navigation
