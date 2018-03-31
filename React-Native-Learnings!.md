@@ -12,7 +12,7 @@
 
 In your local, run `npm install -g react-native-cli`. Then to generate the app, run `react-native-init <app-name>`. This generates the initial folder structure for your react native app. You can also use `create-react-native-app` if it's preferred by you.
 
-In the `package.json`, you can find the version for react and react-native used. Suppose your machine is incompatible with the generated react native version(basically a particular error while building with react-native run-ios), change the version of react-native to a compatible one. For this project, we had to change the react native version from 0.54.3 to 0.50.3.
+In the `package.json`, you can find the version for react and react-native used. Suppose your machine is incompatible with the generated react native version, change the version of react-native to a compatible one. For this project, we had to change the react native version from 0.54.3 to 0.50.3.
 
 ### App Structure
 
