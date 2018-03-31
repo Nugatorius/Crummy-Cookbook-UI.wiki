@@ -41,6 +41,8 @@ In the `package.json`, you can find the version for react and react-native used.
         └── index.js
 ``` 
 
+
+
 ## Linting Setup
 
 We are using ESLint for managing lint rules. Install locally for a project by running `npm install -D eslint`. Then run `./node_modules/eslint/bin/eslint.js --init` to initialize lint config. Choose json format for this file and paste the following in `.eslintrc.json`
