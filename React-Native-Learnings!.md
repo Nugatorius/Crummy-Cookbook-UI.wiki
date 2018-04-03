@@ -195,7 +195,146 @@ export default router;
 
 ### With Redux
 
-* Run `npm install react-navigation-redux-helpers`
-* Create Reducer file to maintain routes as states
+* Run `npm install react-navigation-redux-helpers` or `yarn add react-navigation-redux-helpers`
+* Create Reducer file to maintain routes as states:
+
+```
+import { Router } from '../routes';
+
+const router = Router.router;
+const homeNavAction = router.getActionForPathAndParams('home');
+const initialNavState = router.getStateForAction(homeNavAction);
+
+const navReducer = (state = initialNavState, action) => { 
+  const nextState = router.getStateForAction(action, state);
+  return nextState || state;
+};
+
+export default navReducer;
+
+```
+
+Here, Router.router has the following properties:
+
+```
+getActionForPathAndParams:function getActionForPathAndParams(pathToResolve, inputParams)
+getComponentForRouteName: function getComponentForRouteName(routeName)
+getComponentForState: function getComponentForState(state)
+getPathAndParamsForState: function getPathAndParamsForState(state)
+getScreenConfig: function ()
+getScreenOptions: function (navigation, screenProps)
+getStateForAction: function getStateForAction(action, state)
+```
+
+Now let's go through the code
+
+1. router.getActionForPathAndParams: This function receives the key defined for a route in Navigator and params and returns an action which is needed to update the navigation state. In redux language, we need to call this action to navigate to a route. 
+
+Output of this statement: `Object {type: "Navigation/NAVIGATE", routeName: "home", action: Object}`
+
+This is the action that we get for the path 'home'. This becomes the initial route of our navigator.
+
+2. router.getStateForAction(homeNavAction): : The above step gives us the action for navigating to the initial route, now we have to update the state of the Navigator to actually navigate to the route. So we pass the action and the current state of the navigator to getStateForAction and it returns the new updated state. 
+
+Output of this statement:
+
+```
+Object {key: "StackRouterRoot", isTransitioning: false, index: 0, routes: Array(1)}
+index: 0
+isTransitioning: false
+key: "id-1522736064605-0"
+params: undefined
+routeName: "home"
+routes: Array(1) {
+        0: Object
+        key: "id-1522736173525-0"
+        params: undefined
+        routeName: "home"
+        }
+```
+
+
+
 * Add React Navigation Redux Middleware to store
-* Add event listener to root
+
+```
+import React, { Component } from 'react';
+import { Provider } from 'react-redux';
+import { createStore, applyMiddleware } from 'redux';
+import reducers from './reducers';
+import { createReactNavigationReduxMiddleware } from 'react-navigation-redux-helpers';
+
+import RouterWithNavState from './routes';
+
+const middleware = createReactNavigationReduxMiddleware(
+  'root',
+  state => state.nav,
+);
+
+const store = createStore(reducers, {}, applyMiddleware(middleware));
+
+export default class App extends Component {
+  render() {
+    return (
+      <Provider store={store}>
+        <RouterWithNavState />
+      </Provider>
+    );
+  }
+}
+```
+
+* Modify main routes file as follows:
+
+```
+import React, { Component } from 'react';
+import { connect } from 'react-redux';
+import { StackNavigator, addNavigationHelpers } from 'react-navigation';
+import { createReduxBoundAddListener } from 'react-navigation-redux-helpers';
+import PropTypes from 'prop-types';
+
+import AuthRoutes from './auth.routes';
+import Home from '../Components/Home';
+
+export const Router = StackNavigator({
+  home: {
+    screen: Home,
+    navigationOptions: {
+      header: null
+    }
+  },
+  auth: {
+    screen: AuthRoutes,
+    navigationOptions: {
+      header: null
+    }
+  }
+});
+
+class RouterWithNavState extends Component {
+
+  render() {
+    const addListener = createReduxBoundAddListener('root');
+    const { dispatch, nav } = this.props;
+    return (
+      <Router
+        navigation={addNavigationHelpers({ dispatch, state: nav, addListener })}
+      />
+    );
+  }
+}
+
+
+const mapStateToProps = (state) => {
+  return ({
+    nav: state.nav
+  });
+};
+
+RouterWithNavState.propTypes = {
+  dispatch: PropTypes.func,
+  nav: PropTypes.object
+};
+
+export default connect(mapStateToProps)(RouterWithNavState);
+``` 
